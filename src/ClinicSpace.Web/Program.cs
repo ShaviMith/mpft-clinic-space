@@ -1,19 +1,50 @@
 using ClinicSpace.Core.Entities;
+using ClinicSpace.Infrastructure;
 using ClinicSpace.Infrastructure.Data;
 using ClinicSpace.Infrastructure.Data.Seeding;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using ClinicSpace.Infrastructure;
-
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Every POST must carry a valid anti-forgery token 
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
+
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+        options.Cookie.Name = "ClinicSpace.Auth";
+        options.Cookie.HttpOnly = true;                       // JavaScript can't read the cookie
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;                      // HTTPS-only outside development
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    // Every page requires sign-in unless it's marked [AllowAnonymous]
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
 
 var app = builder.Build();
 
-// Development only
+// Development only: create/update the database and load the test data
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
@@ -24,25 +55,23 @@ if (app.Environment.IsDevelopment())
     await DbSeeder.SeedAsync(db, hasher, logger);
 }
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication();   // reads the cookie and works out who the user is
+app.UseAuthorization();    // checks whether they're allowed to see the page
 
-app.MapStaticAssets();
+app.MapStaticAssets().AllowAnonymous();   // CSS/JS must load on the login page
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

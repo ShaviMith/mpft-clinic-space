@@ -1,4 +1,6 @@
-﻿using ClinicSpace.Core.Entities;
+﻿using ClinicSpace.Core.Interfaces;
+using ClinicSpace.Infrastructure.Services;
+using ClinicSpace.Core.Entities;
 using Microsoft.AspNetCore.Identity;
 using ClinicSpace.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +20,8 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }

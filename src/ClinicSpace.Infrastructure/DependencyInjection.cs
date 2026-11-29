@@ -23,6 +23,10 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
 
+        services.AddSingleton(TimeProvider.System);
+        services.AddScoped<ILocationService, LocationService>();
+        services.AddScoped<IRequestService, RequestService>();
+
         return services;
     }
 }

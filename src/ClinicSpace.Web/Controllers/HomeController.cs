@@ -10,8 +10,13 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        return View();
+        if (User.IsInRole("Requester"))
+            return RedirectToAction("Index", "Requests");
+
+        return View();   
     }
+
+    public IActionResult Terms() => View();
 
     public IActionResult Privacy()
     {

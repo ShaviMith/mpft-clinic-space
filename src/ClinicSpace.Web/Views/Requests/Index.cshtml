@@ -1,0 +1,47 @@
+﻿@model IReadOnlyList<ClinicalSpaceRequest>
+@{
+    ViewData["Title"] = "My requests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My requests</h1>
+    <a asp-action="Create" class="btn btn-primary">New request</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p>You haven't submitted any requests yet.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Building</th>
+                <th scope="col">Start</th>
+                <th scope="col">End</th>
+                <th scope="col">Status</th>
+                <th scope="col">Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@r.Id">@r.Reference</a></td>
+                    <td>@r.Building.Name<br /><small class="text-muted">@r.Building.Site.Name</small></td>
+                    <td>@UkTime.Format(r.StartUtc)</td>
+                    <td>@UkTime.Format(r.EndUtc)</td>
+                    <td><partial name="_StatusBadge" model="r.StatusId" /></td>
+                    <td>@UkTime.Format(r.CreatedUtc)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

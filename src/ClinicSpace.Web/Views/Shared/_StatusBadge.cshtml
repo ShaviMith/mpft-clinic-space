@@ -1,0 +1,10 @@
+﻿@model RequestStatusId
+@{
+    var css = Model switch
+    {
+        RequestStatusId.Accepted => "bg-success",
+        RequestStatusId.Rejected => "bg-danger",
+        _ => "bg-warning text-dark"
+    };
+}
+<span class="badge @css">@Model</span>

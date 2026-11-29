@@ -1,0 +1,127 @@
+﻿@model CreateRequestViewModel
+@{
+    ViewData["Title"] = "New clinical space request";
+}
+
+<h1 class="h3 mb-4">New clinical space request</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+}
+
+<form asp-action="Create" method="post" novalidate>
+
+    <fieldset class="mb-4">
+        <legend class="h5">Your details</legend>
+        <p class="mb-1"><strong>Name:</strong> @Model.RequesterName</p>
+        <p><strong>Email:</strong> @Model.RequesterEmail</p>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend class="h5">Budget</legend>
+        <div class="mb-3">
+            <label asp-for="CostCode" class="form-label"></label>
+            <input asp-for="CostCode" class="form-control" />
+            <span asp-validation-for="CostCode" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BudgetHolderName" class="form-label"></label>
+            <input asp-for="BudgetHolderName" class="form-control" />
+            <span asp-validation-for="BudgetHolderName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BudgetHolderEmail" class="form-label"></label>
+            <input asp-for="BudgetHolderEmail" class="form-control" type="email" />
+            <span asp-validation-for="BudgetHolderEmail" class="text-danger"></span>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend class="h5">Location</legend>
+        <div class="mb-3">
+            <label asp-for="RegionId" class="form-label"></label>
+            <select asp-for="RegionId" class="form-select" data-selected="@Model.RegionId"></select>
+            <span asp-validation-for="RegionId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="SiteId" class="form-label"></label>
+            <select asp-for="SiteId" class="form-select" data-selected="@Model.SiteId"></select>
+            <span asp-validation-for="SiteId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BuildingId" class="form-label"></label>
+            <select asp-for="BuildingId" class="form-select" data-selected="@Model.BuildingId"></select>
+            <span asp-validation-for="BuildingId" class="text-danger"></span>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend class="h5">When</legend>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Start" class="form-label"></label>
+                <input asp-for="Start" type="datetime-local" class="form-control" />
+                <span asp-validation-for="Start" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="End" class="form-label"></label>
+                <input asp-for="End" type="datetime-local" class="form-control" />
+                <span asp-validation-for="End" class="text-danger"></span>
+            </div>
+        </div>
+        <p class="form-text">Times are UK time.</p>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend class="h5">Additional requirements</legend>
+
+        <fieldset class="mb-3">
+            <legend class="form-label fs-6">Is a sink required?</legend>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="SinkRequired" value="true" id="SinkYes" />
+                <label class="form-check-label" for="SinkYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="SinkRequired" value="false" id="SinkNo" />
+                <label class="form-check-label" for="SinkNo">No</label>
+            </div>
+            <span asp-validation-for="SinkRequired" class="text-danger d-block"></span>
+        </fieldset>
+
+        <fieldset class="mb-3">
+            <legend class="form-label fs-6">Is a clinical couch required?</legend>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="CouchRequired" value="true" id="CouchYes" />
+                <label class="form-check-label" for="CouchYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="CouchRequired" value="false" id="CouchNo" />
+                <label class="form-check-label" for="CouchNo">No</label>
+            </div>
+            <span asp-validation-for="CouchRequired" class="text-danger d-block"></span>
+        </fieldset>
+
+        <div class="mb-3">
+            <label asp-for="AdditionalRequirements" class="form-label"></label>
+            <textarea asp-for="AdditionalRequirements" class="form-control" rows="3" maxlength="1000"></textarea>
+            <span asp-validation-for="AdditionalRequirements" class="text-danger"></span>
+        </div>
+    </fieldset>
+
+    <div class="form-check mb-4">
+        <input asp-for="AcceptTerms" class="form-check-input" />
+        <label asp-for="AcceptTerms" class="form-check-label">
+            I accept the <a asp-controller="Home" asp-action="Terms" target="_blank" rel="noopener">terms and conditions</a>
+        </label>
+        <span asp-validation-for="AcceptTerms" class="text-danger d-block"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit request</button>
+    <a asp-action="Index" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/location-select.js" asp-append-version="true"></script>
+}

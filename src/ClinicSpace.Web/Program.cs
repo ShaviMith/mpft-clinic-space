@@ -71,6 +71,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Show a friendly page for 404 / 403 etc. instead of a blank browser error
+app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
@@ -85,3 +88,5 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+
+public partial class Program { }

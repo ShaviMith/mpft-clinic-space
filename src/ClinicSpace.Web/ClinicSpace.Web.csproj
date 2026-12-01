@@ -14,8 +14,6 @@
 
   <ItemGroup>
     <Folder Include="emails\" />
-    <Folder Include="Helpers\" />
-    <Folder Include="Views\Home\" />
   </ItemGroup>
 
   <PropertyGroup>

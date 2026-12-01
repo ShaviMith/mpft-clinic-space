@@ -17,6 +17,13 @@ public class HomeController : Controller
     }
 
 
+    [AllowAnonymous]
+    [Route("Home/StatusCode/{code:int}")]
+    public IActionResult StatusCodePage(int code)
+    {
+        ViewData["Code"] = code;
+        return View("StatusCode");
+    }
 
     public IActionResult Terms() => View();
 

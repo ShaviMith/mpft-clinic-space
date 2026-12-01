@@ -1,6 +1,0 @@
-﻿@{
-    ViewData["Title"] = "Home";
-}
-
-<h1 class="h3">Welcome, @User.Identity?.Name</h1>
-<p>You are signed in as <strong>@(User.IsInRole("Admin") ? "an administrator" : "a requester")</strong>.</p>

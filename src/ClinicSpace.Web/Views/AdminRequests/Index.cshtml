@@ -1,0 +1,70 @@
+﻿@model AdminRequestListViewModel
+@{
+    ViewData["Title"] = "All requests";
+}
+
+<h1 class="h3 mb-3">All requests</h1>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select">
+            @foreach (var s in new[] { "Submitted", "Accepted", "Rejected", "All" })
+            {
+                <option value="@s" selected="@(Model.Status == s)">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label for="sort" class="form-label">Sort by</label>
+        <select id="sort" name="sort" class="form-select">
+            <option value="submitted" selected="@(Model.Sort == "submitted")">Newest submitted</option>
+            <option value="start" selected="@(Model.Sort == "start")">Soonest start date</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Apply</button>
+    </div>
+</form>
+
+@if (Model.Requests.Count == 0)
+{
+    <p>No requests match this filter.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Requester</th>
+                <th scope="col">Building</th>
+                <th scope="col">Start</th>
+                <th scope="col">End</th>
+                <th scope="col">Status</th>
+                <th scope="col">Submitted</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Requests)
+            {
+                <tr>
+                    <td>@r.Reference</td>
+                    <td>@r.Requester.FullName</td>
+                    <td>@r.Building.Name<br /><small class="text-muted">@r.Building.Site.Name</small></td>
+                    <td>@UkTime.Format(r.StartUtc)</td>
+                    <td>@UkTime.Format(r.EndUtc)</td>
+                    <td><partial name="_StatusBadge" model="r.StatusId" /></td>
+                    <td>@UkTime.Format(r.CreatedUtc)</td>
+                    <td><a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">Review</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

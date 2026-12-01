@@ -1,4 +1,4 @@
-﻿namespace ClinicSpace.Web.Helpers;
+﻿namespace ClinicSpace.Core.Helpers;
 
 // Users enter and see UK time; the database stores UTC
 public static class UkTime
@@ -8,7 +8,6 @@ public static class UkTime
     public static DateTime ToUtc(DateTime ukLocal) =>
         TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(ukLocal, DateTimeKind.Unspecified), Zone);
 
-    // e.g. 01:30 on the morning the clocks go forward doesn't exist
     public static bool IsValid(DateTime ukLocal) =>
         !Zone.IsInvalidTime(DateTime.SpecifyKind(ukLocal, DateTimeKind.Unspecified));
 

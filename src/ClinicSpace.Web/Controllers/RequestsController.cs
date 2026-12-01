@@ -2,7 +2,7 @@
 using ClinicSpace.Core.Interfaces;
 using ClinicSpace.Core.Models;
 using ClinicSpace.Web.Extensions;
-using ClinicSpace.Web.Helpers;
+using ClinicSpace.Core.Helpers;
 using ClinicSpace.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

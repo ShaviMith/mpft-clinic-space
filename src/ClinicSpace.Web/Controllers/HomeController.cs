@@ -10,18 +10,17 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        if (User.IsInRole("Requester"))
-            return RedirectToAction("Index", "Requests");
+        if (User.IsInRole("Admin"))
+            return RedirectToAction("Index", "AdminRequests");
 
-        return View();   
+        return RedirectToAction("Index", "Requests");
     }
+
+
 
     public IActionResult Terms() => View();
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+   
 
 
     [AllowAnonymous]

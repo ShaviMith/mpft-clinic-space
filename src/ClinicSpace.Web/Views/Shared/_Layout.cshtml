@@ -30,6 +30,12 @@
                                 <a class="nav-link text-dark" asp-controller="Requests" asp-action="Create">New request</a>
                             </li>
                         }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="AdminRequests" asp-action="Index">All requests</a>
+                            </li>
+                        }
                     </ul>
 
                     <span class="navbar-text me-3">

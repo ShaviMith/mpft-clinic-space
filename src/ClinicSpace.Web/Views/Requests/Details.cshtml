@@ -13,45 +13,6 @@
     <partial name="_StatusBadge" model="Model.StatusId" />
 </div>
 
-<dl class="row">
-    <dt class="col-sm-4">Submitted</dt>
-    <dd class="col-sm-8">@UkTime.Format(Model.CreatedUtc)</dd>
-
-    <dt class="col-sm-4">Requester</dt>
-    <dd class="col-sm-8">@Model.Requester.FullName (@Model.Requester.Email)</dd>
-
-    <dt class="col-sm-4">Cost code</dt>
-    <dd class="col-sm-8">@Model.CostCode</dd>
-
-    <dt class="col-sm-4">Budget holder</dt>
-    <dd class="col-sm-8">@Model.BudgetHolderName (@Model.BudgetHolderEmail)</dd>
-
-    <dt class="col-sm-4">Location</dt>
-    <dd class="col-sm-8">@Model.Building.Site.Region.Name › @Model.Building.Site.Name › @Model.Building.Name</dd>
-
-    <dt class="col-sm-4">Start</dt>
-    <dd class="col-sm-8">@UkTime.Format(Model.StartUtc)</dd>
-
-    <dt class="col-sm-4">End</dt>
-    <dd class="col-sm-8">@UkTime.Format(Model.EndUtc)</dd>
-
-    <dt class="col-sm-4">Sink required</dt>
-    <dd class="col-sm-8">@(Model.SinkRequired ? "Yes" : "No")</dd>
-
-    <dt class="col-sm-4">Clinical couch required</dt>
-    <dd class="col-sm-8">@(Model.CouchRequired ? "Yes" : "No")</dd>
-
-    <dt class="col-sm-4">Additional requirements</dt>
-    <dd class="col-sm-8">@(Model.AdditionalRequirements ?? "None")</dd>
-
-    @if (Model.StatusId != RequestStatusId.Submitted)
-    {
-        <dt class="col-sm-4">Decided by</dt>
-        <dd class="col-sm-8">@Model.DecidedByUser?.FullName on @(Model.DecidedUtc is DateTime d ? UkTime.Format(d) : "")</dd>
-
-        <dt class="col-sm-4">Decision notes</dt>
-        <dd class="col-sm-8">@(Model.DecisionNotes ?? "None")</dd>
-    }
-</dl>
+<partial name="_RequestSummary" model="Model" />
 
 <a asp-action="Index" class="btn btn-secondary">Back to my requests</a>

@@ -1,3 +1,4 @@
+using ClinicSpace.Infrastructure.Email;
 using ClinicSpace.Core.Entities;
 using ClinicSpace.Infrastructure;
 using ClinicSpace.Infrastructure.Data;
@@ -16,6 +17,15 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
+
+// A relative pickup folder means "inside the Web project folder", e.g. src/ClinicSpace.Web/emails
+builder.Services.PostConfigure<EmailOptions>(options =>
+{
+    if (!Path.IsPathRooted(options.PickupDirectory))
+        options.PickupDirectory = Path.Combine(builder.Environment.ContentRootPath, options.PickupDirectory);
+});
 
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

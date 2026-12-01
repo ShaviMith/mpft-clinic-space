@@ -1,4 +1,5 @@
-﻿using ClinicSpace.Core.Interfaces;
+﻿using ClinicSpace.Infrastructure.Email;
+using ClinicSpace.Core.Interfaces;
 using ClinicSpace.Infrastructure.Services;
 using ClinicSpace.Core.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,8 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<ILocationService, LocationService>();
         services.AddScoped<IRequestService, RequestService>();
+
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
 
         return services;
     }
